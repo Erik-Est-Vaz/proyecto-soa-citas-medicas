@@ -1,0 +1,36 @@
+# Entorno virtual y caché de Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Bases de datos SQLite locales
+*.db
+*.sqlite
+*.sqlite3
+
+# Archivos de sistema o editor
+.DS_Store
+```[cite: 4]
+
+---
+
+### 3. Archivo `requirements.txt`
+
+Necesitaremos:
+* **FastAPI** y **Uvicorn** para levantar cada microservicio y tener Swagger UI automático en `/docs`[cite: 1, 7, 8].
+* **SQLAlchemy** para modelar y consultar las bases de datos SQLite de cada servicio[cite: 1, 4].
+* **Pydantic** para validar los datos de entrada y salida de cada endpoint[cite: 4, 8].
+* **httpx** para que el Orquestador (`:8003`) haga llamadas HTTP limpias (y con control de errores/timeouts) a `:8001`, `:8002` y `:8004`[cite: 2, 3, 4].
+* **pika** para conectarnos a RabbitMQ (publicar eventos desde el orquestador y consumir colas / configurar DLQ en los workers)[cite: 1, 2, 4, 5].
+
+Crea `requirements.txt` en la raíz con este contenido:
+
+```text
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+sqlalchemy==2.0.35
+pydantic==2.9.2
+httpx==0.27.2
+pika==1.3.2pip install --upgrade pip

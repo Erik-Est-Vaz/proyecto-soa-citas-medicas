@@ -1,0 +1,67 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "API 8001: Medicos y Agendas",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": ["main:app", "--app-dir", "servicio_1_catalogo", "--port", "8001", "--reload"],
+      "justMyCode": true
+    },
+    {
+      "name": "API 8002: Pacientes",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": ["main:app", "--app-dir", "servicio_2_usuarios", "--port", "8002", "--reload"],
+      "justMyCode": true
+    },
+    {
+      "name": "API 8003: Orquestador Citas",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": ["main:app", "--app-dir", "servicio_3_orquestador", "--port", "8003", "--reload"],
+      "justMyCode": true
+    },
+    {
+      "name": "API 8004: Facturacion y Cobro",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": ["main:app", "--app-dir", "servicio_4_pagos", "--port", "8004", "--reload"],
+      "justMyCode": true
+    },
+    {
+      "name": "API 8005: Worker Recordatorios",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": ["main:app", "--app-dir", "servicio_5_worker_a", "--port", "8005", "--reload"],
+      "justMyCode": true
+    },
+    {
+      "name": "API 8006: Worker Laboratorio",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": ["main:app", "--app-dir", "servicio_6_worker_b", "--port", "8006", "--reload"],
+      "justMyCode": true
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Levantar Todos los Microservicios (8001-8006)",
+      "configurations": [
+        "API 8001: Medicos y Agendas",
+        "API 8002: Pacientes",
+        "API 8003: Orquestador Citas",
+        "API 8004: Facturacion y Cobro",
+        "API 8005: Worker Recordatorios",
+        "API 8006: Worker Laboratorio"
+      ],
+      "stopAll": true
+    }
+  ]
+}
