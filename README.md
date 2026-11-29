@@ -213,3 +213,16 @@ Desde la raíz del proyecto con el entorno virtual activo:
 .\venv\Scripts\python.exe -c "import json, httpx; data = json.load(open('pruebas/coleccion_prueba.json', encoding='utf-8')); [print(r['name'], '->', httpx.request(r['method'], r['url'], json=r.get('body'), timeout=10.0).status_code) for r in data['requests']]"
 
 ```
+
+## 7. Evidencias de Funcionamiento
+
+Las siguientes capturas de pantalla se encuentran alojadas en la carpeta `docs/` del repositorio:
+
+- **Swagger UI del Orquestador (`http://127.0.0.1:8003/docs`):**
+  ![Swagger UI del Orquestador](docs/01_swagger_orquestador.png)
+
+- **Panel de RabbitMQ (`http://localhost:15672`) con colas, DLX y mensaje en la `DLQ`:**
+  ![Panel de RabbitMQ y mensaje en DLQ](docs/02_rabbitmq_dlq.png)
+
+- **Ejecución de *rollback* exitoso ante cobro rechazado (`402`):**
+  ![Rollback exitoso por cobro rechazado](docs/03_rollback_pago_rechazado.png)
