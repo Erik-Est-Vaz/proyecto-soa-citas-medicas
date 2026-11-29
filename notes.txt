@@ -1,0 +1,1 @@
+.\venv\Scripts\python.exe -c "import json, httpx; data = json.load(open('pruebas/coleccion_prueba.json', encoding='utf-8')); [print(r['name'], '->', httpx.request(r['method'], r['url'], json=r.get('body'), timeout=10.0).status_code) for r in data['requests']]"

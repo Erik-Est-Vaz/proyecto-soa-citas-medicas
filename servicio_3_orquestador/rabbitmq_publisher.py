@@ -3,7 +3,7 @@ import os
 from typing import Any, Dict
 import pika
 
-RABBITMQ_HOST = os.getenv("RABBITMQ_HOST", "localhost")
+RABBITMQ_HOST = os.getenv("RABBITMQ_HOST", "127.0.0.1")
 RABBITMQ_PORT = int(os.getenv("RABBITMQ_PORT", "5672"))
 RABBITMQ_USER = os.getenv("RABBITMQ_USER", "guest")
 RABBITMQ_PASS = os.getenv("RABBITMQ_PASS", "guest")
@@ -22,7 +22,8 @@ def _get_connection() -> pika.BlockingConnection:
         port=RABBITMQ_PORT,
         credentials=credentials,
         connection_attempts=2,
-        retry_delay=0.5,
+        retry_delay=0.3,
+        socket_timeout=3.0,
     )
     return pika.BlockingConnection(params)
 

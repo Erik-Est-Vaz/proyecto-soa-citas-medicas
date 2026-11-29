@@ -42,9 +42,9 @@ def get_db():
         db.close()
 
 
-URL_AGENDA = "http://localhost:8001"
-URL_PACIENTES = "http://localhost:8002"
-URL_PAGOS = "http://localhost:8004"
+URL_AGENDA = "http://127.0.0.1:8001"
+URL_PACIENTES = "http://127.0.0.1:8002"
+URL_PAGOS = "http://127.0.0.1:8004"
 
 
 @asynccontextmanager
@@ -80,7 +80,7 @@ def _liberar_horario(client: httpx.Client, horario_id: int) -> None:
     tags=["Citas"],
 )
 def crear_cita(payload: schemas.CitaCreate, db: Session = Depends(get_db)):
-    with httpx.Client(timeout=5.0) as client:
+    with httpx.Client(timeout=3.0) as client:
         try:
             resp_pac = client.get(f"{URL_PACIENTES}/pacientes/{payload.paciente_id}")
         except httpx.RequestError as exc:

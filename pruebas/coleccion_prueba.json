@@ -1,0 +1,70 @@
+{
+  "collectionName": "Sistema Citas Medicas y Laboratorio - Escenarios SOA",
+  "requests": [
+    {
+      "name": "1. Listar horarios disponibles (:8001)",
+      "method": "GET",
+      "url": "http://localhost:8001/horarios"
+    },
+    {
+      "name": "2. Flujo Feliz - Crear cita consulta (:8003)",
+      "method": "POST",
+      "url": "http://localhost:8003/citas",
+      "body": {
+        "paciente_id": 1,
+        "medico_id": 1,
+        "horario_id": 1,
+        "tipo_servicio": "CONSULTA",
+        "metodo_pago": "TARJETA",
+        "simular_rechazo_pago": false
+      }
+    },
+    {
+      "name": "3. Rollback - Cobro rechazado libera horario (:8003)",
+      "method": "POST",
+      "url": "http://localhost:8003/citas",
+      "body": {
+        "paciente_id": 1,
+        "medico_id": 1,
+        "horario_id": 2,
+        "tipo_servicio": "CONSULTA",
+        "metodo_pago": "TARJETA",
+        "simular_rechazo_pago": true
+      }
+    },
+    {
+      "name": "4. Cita de laboratorio - Dispara :8006",
+      "method": "POST",
+      "url": "http://localhost:8003/citas",
+      "body": {
+        "paciente_id": 2,
+        "medico_id": 3,
+        "horario_id": 4,
+        "tipo_servicio": "LABORATORIO",
+        "orden_laboratorio": "Quimica sanguinea y biometria",
+        "metodo_pago": "TARJETA",
+        "simular_rechazo_pago": false
+      }
+    },
+    {
+      "name": "5. Consultar logs de recordatorios (:8005)",
+      "method": "GET",
+      "url": "http://localhost:8005/recordatorios"
+    },
+    {
+      "name": "6. Consultar ordenes de laboratorio (:8006)",
+      "method": "GET",
+      "url": "http://localhost:8006/laboratorio/ordenes"
+    },
+    {
+      "name": "7. Simular fallo hacia DLQ Recordatorios (:8005)",
+      "method": "POST",
+      "url": "http://localhost:8005/recordatorios/probar-fallo",
+      "body": {
+        "cita_id": 999,
+        "paciente_nombre": "Paciente Prueba DLQ",
+        "paciente_correo": "dlq@ejemplo.com"
+      }
+    }
+  ]
+}
